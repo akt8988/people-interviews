@@ -17,11 +17,11 @@
   ul.people li { border-bottom: 1px solid #e3ded4; }
   ul.people a, ul.people .soon { display: flex; align-items: baseline; gap: 16px; padding: 20px 4px; text-decoration: none; color: inherit; }
   ul.people a:hover { background: #f1ede3; }
-  .name { font-size: 19px; font-weight: 600; }
-  .desc { font-size: 12.5px; color: #8a8378; font-family: "Helvetica Neue", Arial, sans-serif; letter-spacing: .06em; }
+  .name { font-size: 19px; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+  .desc { font-size: 12.5px; color: #8a8378; font-family: "Helvetica Neue", Arial, sans-serif; letter-spacing: .06em; min-width: 0; }
   .soon { color: #a39a8b; }
-  .soon .badge { margin-left: auto; font-size: 11px; font-family: "Helvetica Neue", Arial, sans-serif; letter-spacing: .12em; }
-  ul.people a .go { margin-left: auto; font-size: 13px; color: #8a8378; }
+  .soon .badge { margin-left: auto; font-size: 11px; font-family: "Helvetica Neue", Arial, sans-serif; letter-spacing: .12em; white-space: nowrap; flex-shrink: 0; }
+  ul.people a .go { margin-left: auto; font-size: 13px; color: #8a8378; white-space: nowrap; flex-shrink: 0; }
   footer { margin-top: 56px; font-size: 12px; color: #a39a8b; line-height: 1.9; }
 </style>
 </head>
