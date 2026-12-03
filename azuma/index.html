@@ -233,6 +233,8 @@
             <button type="button" data-read="unread" aria-pressed="false">未読のみ</button>
             <button type="button" data-read="read" aria-pressed="false">既読のみ</button>
           </div>
+          <span class="seg-label">年</span>
+          <select class="sort" id="year" aria-label="公開年で絞り込み"></select>
         </div>
         <div class="row">
           <div class="chips" id="chips" role="group" aria-label="カテゴリで絞り込み"></div>
@@ -298,7 +300,7 @@ const ARTICLES = [{"id": "az-001", "lang": "ja", "title": "記号への感情移
         var readSet = loadRead();
 
         /* ---------- filter state ---------- */
-        var state = { q: '', lang: 'all', read: 'all', cat: 'all', sort: 'desc' };
+        var state = { q: '', lang: 'all', read: 'all', cat: 'all', sort: 'desc', year: 'all' };
 
         var grid = document.getElementById('grid');
         var emptyEl = document.getElementById('empty');
@@ -322,6 +324,10 @@ const ARTICLES = [{"id": "az-001", "lang": "ja", "title": "記号への感情移
         function matches(a) {
           if (state.lang !== 'all' && a.lang !== state.lang) return false;
           if (state.cat !== 'all' && a.category !== state.cat) return false;
+          if (state.year !== 'all') {
+            if (state.year === 'none') { if (a.y) return false; }
+            else if (a.y !== Number(state.year)) return false;
+          }
           if (state.read === 'read' && !readSet[a.id]) return false;
           if (state.read === 'unread' && readSet[a.id]) return false;
           if (state.q) {
@@ -484,9 +490,40 @@ const ARTICLES = [{"id": "az-001", "lang": "ja", "title": "記号への感情移
           render();
         });
 
+        var yearSel = document.getElementById('year');
+        (function buildYears() {
+          var counts = {};
+          var unknown = 0;
+          ARTICLES.forEach(function (a) {
+            if (a.y) counts[a.y] = (counts[a.y] || 0) + 1; else unknown++;
+          });
+          var years = Object.keys(counts).map(Number).sort(function (x, y) { return y - x; });
+          var optAll = document.createElement('option');
+          optAll.value = 'all';
+          optAll.textContent = 'すべての年';
+          yearSel.appendChild(optAll);
+          years.forEach(function (y) {
+            var o = document.createElement('option');
+            o.value = String(y);
+            o.textContent = y + '年（' + counts[y] + '）';
+            yearSel.appendChild(o);
+          });
+          if (unknown) {
+            var ou = document.createElement('option');
+            ou.value = 'none';
+            ou.textContent = '年不明（' + unknown + '）';
+            yearSel.appendChild(ou);
+          }
+        })();
+        yearSel.addEventListener('change', function () {
+          state.year = yearSel.value;
+          render();
+        });
+
         document.getElementById('reset').addEventListener('click', function () {
-          state = { q: '', lang: 'all', read: 'all', cat: 'all', sort: state.sort };
+          state = { q: '', lang: 'all', read: 'all', cat: 'all', sort: state.sort, year: 'all' };
           qInput.value = '';
+          yearSel.value = 'all';
           Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (b) {
             var isAll = b.dataset.lang === 'all' || b.dataset.read === 'all';
             if (isAll) b.setAttribute('aria-pressed', 'true');
