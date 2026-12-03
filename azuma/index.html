@@ -259,7 +259,7 @@ const ARTICLES = [{"id": "az-001", "lang": "ja", "title": "記号への感情移
       (function () {
         'use strict';
 
-        var CATEGORIES = ['音楽', '映画', '対談', '社会・環境', '人生・回顧'];
+        var CATEGORIES = ['インタビュー', '対談', '講演', '執筆'];
         var LANG_LABEL = { ja: '日本語', en: '英語', ko: '韓国語' };
         var LS_KEY = 'azuma-interviews-read-v1';
 
@@ -470,8 +470,7 @@ const ARTICLES = [{"id": "az-001", "lang": "ja", "title": "記号への感情移
             render();
           });
         }
-        wireSeg('seg-lang', 'lang', function (v) { state.lang = v; });
-        wireSeg('seg-read', 'read', function (v) { state.read = v; });
+                wireSeg('seg-read', 'read', function (v) { state.read = v; });
 
         var qInput = document.getElementById('q');
         var debounce = null;
